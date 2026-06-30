@@ -1,0 +1,90 @@
+erDiagram
+    USER ||--o| PATIENT_PROFILE : has
+    USER ||--o| DOCTOR_PROFILE : has
+    SPECIALTY ||--o{ DOCTOR_PROFILE : includes
+    PATIENT_PROFILE ||--o{ APPOINTMENT : books
+    DOCTOR_PROFILE ||--o{ APPOINTMENT : handles
+    APPOINTMENT ||--o| VISIT_QUEUE : tracks
+    APPOINTMENT ||--o| MEDICAL_VISIT : creates
+    MEDICAL_VISIT ||--o| INVOICE : generates
+    INVOICE ||--o{ PAYMENT : paid_by
+
+    USER {
+        bigint id
+        string fullName
+        string email
+        string password
+        string phone
+        string role
+        datetime createdAt
+    }
+
+    PATIENT_PROFILE {
+        bigint id
+        bigint userId
+        date dateOfBirth
+        string gender
+        string address
+        string membershipLevel
+    }
+
+    DOCTOR_PROFILE {
+        bigint id
+        bigint userId
+        bigint specialtyId
+        string licenseNumber
+    }
+
+    SPECIALTY {
+        bigint id
+        string name
+        decimal extraFee
+    }
+
+    APPOINTMENT {
+        bigint id
+        bigint patientId
+        bigint doctorId
+        datetime appointmentTime
+        string appointmentType
+        string status
+    }
+
+    VISIT_QUEUE {
+        bigint id
+        bigint appointmentId
+        int queueNumber
+        int currentNumber
+        string status
+        datetime updatedAt
+    }
+
+    MEDICAL_VISIT {
+        bigint id
+        bigint appointmentId
+        decimal baseFee
+        decimal specialtyFee
+        decimal afterHourSurcharge
+        decimal discountAmount
+        decimal totalFee
+    }
+
+    INVOICE {
+        bigint id
+        bigint medicalVisitId
+        bigint patientId
+        decimal totalAmount
+        string status
+        datetime createdAt
+        datetime paidAt
+    }
+
+    PAYMENT {
+        bigint id
+        bigint invoiceId
+        string method
+        decimal amount
+        string status
+        string transactionCode
+        datetime paidAt
+    }
